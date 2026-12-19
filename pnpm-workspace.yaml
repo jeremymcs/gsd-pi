@@ -15,8 +15,14 @@ engineStrict: true
 #   @mistralai/mistralai  pin to last known-good release (was in npm overrides).
 #   gaxios             pin to last audited release (was in npm overrides).
 #   c8>yargs           c8@11 pulls in yargs<18 which has a prototype-pollution vuln.
+#   undici@6           discord.js (via @discordjs/rest and @discordjs/ws) pins undici
+#                      6.24.1 exactly, which is vulnerable to GHSA-2m5v-pch6-74hx,
+#                      GHSA-qrxm-fqhp-jwvm, GHSA-xjj6-f33q-929c, GHSA-rfgv-xxqx-mfg5
+#                      and GHSA-vxpw-j846-p89q. The override lifts only the 6.x line
+#                      to its newest patch; the repo's own undici is 7.x.
 overrides:
   uuid: ^11.1.1
+  "undici@6": ^6.29.2
   postcss: ^8.5.10
   "@mistralai/mistralai": 2.2.1
   gaxios: 7.1.4
