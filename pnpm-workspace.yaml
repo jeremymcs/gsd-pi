@@ -38,6 +38,16 @@ engineStrict: true
 #                      via unbounded automatic pong responses. @google/genai declares
 #                      ws ^8.18.0, which admits the fix, but pnpm keeps its existing
 #                      8.21.0 resolution. Scoped to the 8 major.
+#   glob@10/@13        GHSA-qxr8-q827-836c and GHSA-5q24-h67g-4g2h - the braceExpandMax
+#   minimatch@9/@10    limit was not applied to `ignore` patterns, and nested `**/..`
+#                      portions could take minutes to compile. Neither the glob 13.x
+#                      nor the minimatch 10.x line was ever patched (the fixes land in
+#                      14.0.6 and 11.0.8), so these have to cross a major. The only
+#                      consumers are test-exclude (c8 / @vitest/coverage-v8) and
+#                      @typescript-eslint/typescript-estree, which use the functional
+#                      `glob.sync()` / `minimatch()` API that both majors keep.
+#                      minimatch@3 (eslint) is NOT in any vulnerable range and is left
+#                      alone - minimatch 11 removes makeRe()/AST, which eslint uses.
 overrides:
   uuid: ^11.1.1
   "undici@6": ^6.29.2
@@ -47,6 +57,10 @@ overrides:
   "brace-expansion@2": ^2.1.8
   "brace-expansion@5": ^5.1.6
   "ws@8": ^8.23.4
+  "glob@10": ^14.0.9
+  "glob@13": ^14.0.9
+  "minimatch@9": ^11.0.18
+  "minimatch@10": ^11.0.18
   postcss: ^8.5.10
   "@mistralai/mistralai": 2.2.1
   gaxios: 7.1.4
