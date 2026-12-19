@@ -35,7 +35,7 @@
     "@opengsd/mcp-server": "workspace:*",
     "@opengsd/rpc-client": "workspace:*",
     "discord.js": "^14.25.1",
-    "ws": "^8.20.0",
+    "ws": "^8.23.4",
     "yaml": "^2.8.0",
     "zod": "^3.24.0"
   },
