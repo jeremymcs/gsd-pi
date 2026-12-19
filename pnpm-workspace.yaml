@@ -11,7 +11,10 @@ engineStrict: true
 # from here, not from package.json's top-level npm "overrides" field.
 #   uuid               GHSA-w5hq-g745-h8pq — bounds check in v3/v5/v6; fix only in
 #                      the 11.1.1 line, so pin ^11.1.1 to avoid 12.0.0/13.0.0.
-#   postcss            GHSA-qx2v-qp2m-jg93 — XSS via unescaped </style> in stringify.
+#   postcss            GHSA-qx2v-qp2m-jg93 — XSS via unescaped </style> in stringify,
+#                      and GHSA-r28c-9q8g-f849 (CVE-2026-73646) — path traversal in
+#                      previous-source-map auto-loading, fixed in 8.5.18, plus
+#                      GHSA for alert 267, fixed in 8.5.23. Floor raised to ^8.5.35.
 #   @mistralai/mistralai  pin to last known-good release (was in npm overrides).
 #   gaxios             pin to last audited release (was in npm overrides).
 #   c8>yargs           c8@11 pulls in yargs<18 which has a prototype-pollution vuln.
@@ -87,7 +90,7 @@ overrides:
   "fast-xml-parser@5": ^5.12.1
   "@hono/node-server@1": ^2.1.13
   "esbuild@0.27": ^0.28.2
-  postcss: ^8.5.10
+  postcss: ^8.5.35
   "@mistralai/mistralai": 2.2.1
   gaxios: 7.1.4
   "c8>yargs": "^18.0.0"
