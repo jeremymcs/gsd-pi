@@ -12,8 +12,14 @@ import type { Frame, Page } from "playwright";
 // Raspberry Pi). constrainScreenshot falls back to returning the raw buffer
 // when sharp is not installed, which means screenshots won't be resized but
 // the tool remains functional.
-let _sharp: typeof import("sharp") | null | undefined;
-async function getSharp(): Promise<typeof import("sharp") | null> {
+//
+// sharp >= 0.35 ships ESM typings, so `typeof import("sharp")` is the module
+// namespace ({ default: ... }) rather than the callable constructor. Reference
+// the default export's type instead.
+type SharpModule = (typeof import("sharp"))["default"];
+
+let _sharp: SharpModule | null | undefined;
+async function getSharp(): Promise<SharpModule | null> {
 	if (_sharp !== undefined) return _sharp;
 	try {
 		_sharp = (await import("sharp")).default;
@@ -30,7 +36,7 @@ async function getSharp(): Promise<typeof import("sharp") | null> {
  * tests/capture-sharp-optional.test.cjs.
  */
 export function __setSharpForTesting(
-	value: typeof import("sharp") | null | undefined,
+	value: SharpModule | null | undefined,
 ): void {
 	_sharp = value;
 }
