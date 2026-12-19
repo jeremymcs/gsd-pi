@@ -63,6 +63,13 @@ engineStrict: true
 #                      breaking changes are dropping Node 18 (this repo needs >=22)
 #                      and removing the Vercel adapter (unused). Its hono peer is
 #                      ^4 || ^5, which the SDK's hono ^4.11.4 satisfies.
+#   esbuild@0.27       GHSA-g7r4-m6w7-qqqr - arbitrary file read from the dev server
+#                      on Windows. The copy is vite's own; vite 7.3.8 declares
+#                      esbuild "^0.27.0 || ^0.28.0" so 0.28.2 is inside its range, but
+#                      pnpm keeps the existing 0.27.7 resolution and neither
+#                      `pnpm update -r esbuild` nor the vitest/vite bump moves it.
+#                      The repo root is on esbuild ^0.25.12, outside the vulnerable
+#                      range, and is unaffected by this override.
 overrides:
   uuid: ^11.1.1
   "undici@6": ^6.29.2
@@ -79,6 +86,7 @@ overrides:
   "basic-ftp@5": ^6.2.6
   "fast-xml-parser@5": ^5.12.1
   "@hono/node-server@1": ^2.1.13
+  "esbuild@0.27": ^0.28.2
   postcss: ^8.5.10
   "@mistralai/mistralai": 2.2.1
   gaxios: 7.1.4
