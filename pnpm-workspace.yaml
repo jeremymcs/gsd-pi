@@ -27,11 +27,21 @@ engineStrict: true
 #                      keeps their existing resolutions, so pin both lines to their
 #                      newest patch (7.1.2 / 6.0.10 also fix the %~dp0 regression
 #                      that 7.1.0 / 6.0.7 introduced for batch files found in PATH).
+#   brace-expansion    Six DoS advisories across every major line (GHSA-3jxr-9vmj-r5cp,
+#                      GHSA-mh99-v99m-4gvg, GHSA-rgw5-rvv9-x895, GHSA-6j4f-fj2g-mc7p,
+#                      GHSA-qhr7-859c-m2p7, GHSA-v6h2-p8h4-qcjw). minimatch@3 (^1.1.7),
+#                      minimatch@9 (^2.0.2) and minimatch@10 (^5.0.x) all admit the
+#                      patched versions, but pnpm keeps their existing resolutions, so
+#                      pin each line to its newest patch. Scoped per major - no line is
+#                      pushed across a major boundary.
 overrides:
   uuid: ^11.1.1
   "undici@6": ^6.29.2
   "cross-spawn@6": ^6.0.10
   "cross-spawn@7": ^7.1.2
+  "brace-expansion@1": ^1.1.22
+  "brace-expansion@2": ^2.1.8
+  "brace-expansion@5": ^5.1.6
   postcss: ^8.5.10
   "@mistralai/mistralai": 2.2.1
   gaxios: 7.1.4
