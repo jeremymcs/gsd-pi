@@ -30,7 +30,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",
     "@opengsd/mcp-server": "workspace:*",
-    "ws": "^8.20.0",
+    "ws": "^8.23.4",
     "zod": "^4.0.0"
   },
   "devDependencies": {

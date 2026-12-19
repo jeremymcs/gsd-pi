@@ -34,6 +34,10 @@ engineStrict: true
 #                      patched versions, but pnpm keeps their existing resolutions, so
 #                      pin each line to its newest patch. Scoped per major - no line is
 #                      pushed across a major boundary.
+#   ws@8               GHSA-37g9-w4hg-h9qr (CVE-2026-140009) - memory-exhaustion DoS
+#                      via unbounded automatic pong responses. @google/genai declares
+#                      ws ^8.18.0, which admits the fix, but pnpm keeps its existing
+#                      8.21.0 resolution. Scoped to the 8 major.
 overrides:
   uuid: ^11.1.1
   "undici@6": ^6.29.2
@@ -42,6 +46,7 @@ overrides:
   "brace-expansion@1": ^1.1.22
   "brace-expansion@2": ^2.1.8
   "brace-expansion@5": ^5.1.6
+  "ws@8": ^8.23.4
   postcss: ^8.5.10
   "@mistralai/mistralai": 2.2.1
   gaxios: 7.1.4
