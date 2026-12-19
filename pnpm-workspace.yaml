@@ -48,6 +48,21 @@ engineStrict: true
 #                      `glob.sync()` / `minimatch()` API that both majors keep.
 #                      minimatch@3 (eslint) is NOT in any vulnerable range and is left
 #                      alone - minimatch 11 removes makeRe()/AST, which eslint uses.
+#   basic-ftp@5        GHSA-c475-qrg2-pj4r (CVE-2026-102990, high) plus two medium
+#                      advisories. get-uri (proxy-agent -> pac-proxy-agent) declares
+#                      ^5.0.2 and the 5.x line was never patched, so this has to cross
+#                      to 6.x. basic-ftp 6.0.0's only breaking change is that separate
+#                      FTP transfer hosts are rejected by default (FTP bounce
+#                      protection); get-uri only opens plain ftp:// PAC URLs.
+#   fast-xml-parser@5  GHSA for alerts 236/216. @aws-sdk/xml-builder pins 5.7.3
+#                      exactly, so an override is the only way to reach 5.12.1 —
+#                      a minor bump inside the same major.
+#   @hono/node-server@1  GHSA for alert 214 was only ever fixed in 2.1.3, never
+#                      backported to the 1.19.x line. @modelcontextprotocol/sdk
+#                      declares ^1.19.9. v2's public API is unchanged; its two
+#                      breaking changes are dropping Node 18 (this repo needs >=22)
+#                      and removing the Vercel adapter (unused). Its hono peer is
+#                      ^4 || ^5, which the SDK's hono ^4.11.4 satisfies.
 overrides:
   uuid: ^11.1.1
   "undici@6": ^6.29.2
@@ -61,6 +76,9 @@ overrides:
   "glob@13": ^14.0.9
   "minimatch@9": ^11.0.18
   "minimatch@10": ^11.0.18
+  "basic-ftp@5": ^6.2.6
+  "fast-xml-parser@5": ^5.12.1
+  "@hono/node-server@1": ^2.1.13
   postcss: ^8.5.10
   "@mistralai/mistralai": 2.2.1
   gaxios: 7.1.4
