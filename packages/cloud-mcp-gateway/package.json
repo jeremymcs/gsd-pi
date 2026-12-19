@@ -28,7 +28,7 @@
     "test": "pnpm run build && node --test dist/*.test.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@opengsd/mcp-server": "workspace:*",
     "ws": "^8.23.4",
     "zod": "^4.0.0"
