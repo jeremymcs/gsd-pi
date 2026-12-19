@@ -37,7 +37,7 @@
     "@opengsd/contracts": "workspace:*",
     "@opengsd/rpc-client": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "zod": "^4.0.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^24.12.0",
