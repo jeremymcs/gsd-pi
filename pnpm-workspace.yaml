@@ -20,9 +20,18 @@ engineStrict: true
 #                      GHSA-qrxm-fqhp-jwvm, GHSA-xjj6-f33q-929c, GHSA-rfgv-xxqx-mfg5
 #                      and GHSA-vxpw-j846-p89q. The override lifts only the 6.x line
 #                      to its newest patch; the repo's own undici is 7.x.
+#   cross-spawn@6/@7   GHSA-ghv9-86vm-4v8m (critical), GHSA-w3gc-668g-rf8f and
+#                      GHSA-m6qr-m48x-3xhh - Windows command/argument injection when
+#                      spawning batch files. @modelcontextprotocol/sdk (^7.0.5) and
+#                      execa@1 (^6.0.0) both admit the patched versions, but pnpm
+#                      keeps their existing resolutions, so pin both lines to their
+#                      newest patch (7.1.2 / 6.0.10 also fix the %~dp0 regression
+#                      that 7.1.0 / 6.0.7 introduced for batch files found in PATH).
 overrides:
   uuid: ^11.1.1
   "undici@6": ^6.29.2
+  "cross-spawn@6": ^6.0.10
+  "cross-spawn@7": ^7.1.2
   postcss: ^8.5.10
   "@mistralai/mistralai": 2.2.1
   gaxios: 7.1.4
